@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big5 Sıralama</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="left-pane">
+            <div class="left-header">
+                <div class="header-top">
+                    <span>Adaylar</span>
+                    <div style="display: flex; gap: 6px; align-items: center;">
+                        <label class="sort-label">Sırala:</label>
+                        <select class="sort-select" id="sortSelect">
+                            <option value="original">Orijinal</option>
+                            <option value="asc">A - Z</option>
+                            <option value="desc">Z - A</option>
+                        </select>
+                    </div>
+                </div>
+                <input type="text" class="search-input" id="searchInput" placeholder="İsme göre ara...">
+            </div>
+            <div class="candidates-list" id="candidatesList"></div>
+        </div>
+
+        <div class="right-pane">
+            <div class="right-header">
+                <span>En İyi 15 Sıralamanız</span>
+                <button class="save-btn" id="saveBtn">Resim Olarak Kaydet</button>
+            </div>
+            <div class="ranking-list" id="rankingList"></div>
+        </div>
+    </div>
+
+    <div class="preview-tooltip" id="previewTooltip">
+        <img id="previewImg" src="" alt="">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

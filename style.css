@@ -1,0 +1,541 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    gap: 16px;
+    padding: 16px;
+}
+
+.left-pane {
+    flex: 0 0 300px;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.left-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px;
+    font-weight: bold;
+    font-size: 16px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.sort-label {
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    background: white;
+    color: #333;
+}
+
+.search-input::placeholder {
+    color: #999;
+}
+
+.sort-select {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 12px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.sort-select:hover {
+    transform: scale(1.05);
+}
+
+.candidates-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.candidate-item {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    cursor: move;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+    user-select: none;
+}
+
+.candidate-item:hover {
+    background: #efefef;
+    border-color: #667eea;
+}
+
+.candidate-item.dragging {
+    opacity: 0.5;
+}
+
+.candidate-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.candidate-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.candidate-name {
+    font-weight: 600;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.right-pane {
+    flex: 1;
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.right-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 16px;
+    font-weight: bold;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.save-btn {
+    background: white;
+    color: #667eea;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.save-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.save-btn:active {
+    transform: scale(0.98);
+}
+
+.ranking-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ranking-slot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #f9f9f9;
+    border: 2px dashed #ddd;
+    border-radius: 8px;
+    min-height: 70px;
+    transition: all 0.2s;
+    cursor: grab;
+}
+
+.ranking-slot:active {
+    cursor: grabbing;
+}
+
+.ranking-slot.filled {
+    cursor: grab;
+    border: 2px solid #667eea;
+}
+
+.ranking-slot:hover {
+    border-color: #667eea;
+    background: #f5f5ff;
+}
+
+.ranking-slot.drag-over {
+    border-color: #667eea;
+    background: #f0f4ff;
+    border-style: solid;
+}
+
+.ranking-number {
+    font-weight: bold;
+    font-size: 20px;
+    color: #667eea;
+    min-width: 30px;
+    text-align: center;
+}
+
+.ranking-slot:nth-child(-n+5) .ranking-number {
+    background: #ffc107;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    min-width: auto;
+}
+
+.ranking-content {
+    flex: 1;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    min-width: 0;
+}
+
+.ranking-slot.filled .ranking-content {
+    background: #f9f9f9;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 100%;
+}
+
+.ranking-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: none;
+}
+
+.ranking-slot.filled .ranking-img {
+    display: block;
+}
+
+.ranking-name {
+    font-weight: 600;
+    font-size: 14px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: none;
+}
+
+.ranking-slot.filled .ranking-name {
+    display: block;
+}
+
+.remove-btn {
+    background: #ff6b6b;
+    color: white;
+    border: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    display: none;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.ranking-slot.filled .remove-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.remove-btn:hover {
+    background: #ff5252;
+}
+
+.empty-message {
+    color: #999;
+    font-size: 14px;
+}
+
+.preview-tooltip {
+    position: fixed;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    padding: 8px;
+    display: none;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+.preview-tooltip img {
+    width: 200px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Scrollbar styling */
+.candidates-list::-webkit-scrollbar,
+.ranking-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.candidates-list::-webkit-scrollbar-track,
+.ranking-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.candidates-list::-webkit-scrollbar-thumb,
+.ranking-list::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 4px;
+}
+
+.candidates-list::-webkit-scrollbar-thumb:hover,
+.ranking-list::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* Print styles */
+@media print {
+    body {
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+    .container {
+        padding: 0;
+        gap: 0;
+    }
+    .left-pane {
+        display: none;
+    }
+    .right-pane {
+        box-shadow: none;
+        border-radius: 0;
+    }
+    .right-header .save-btn {
+        display: none;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .left-pane {
+        flex: 0 0 45%;
+        border-radius: 8px;
+    }
+
+    .right-pane {
+        flex: 1;
+        min-height: 0;
+        border-radius: 8px;
+    }
+
+    .candidates-list {
+        padding: 8px;
+        gap: 6px;
+    }
+
+    .candidate-item {
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .candidate-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .candidate-name {
+        font-size: 13px;
+    }
+
+    .ranking-list {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .ranking-slot {
+        min-height: 60px;
+        padding: 10px;
+    }
+
+    .ranking-number {
+        font-size: 18px;
+        min-width: 28px;
+    }
+
+    .ranking-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .ranking-name {
+        font-size: 13px;
+    }
+
+    .left-header,
+    .right-header {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .header-top {
+        flex-wrap: wrap;
+    }
+
+    .sort-select {
+        padding: 4px 8px;
+        font-size: 11px;
+    }
+
+    .search-input {
+        font-size: 13px;
+    }
+
+    .save-btn {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .preview-tooltip img {
+        width: 150px;
+        height: 180px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .left-pane {
+        flex: 0 0 40%;
+    }
+
+    .left-header,
+    .right-header {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .candidate-item {
+        padding: 6px;
+        gap: 6px;
+    }
+
+    .candidate-img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .candidate-name {
+        font-size: 11px;
+    }
+
+    .ranking-slot {
+        min-height: 55px;
+        padding: 8px;
+        gap: 8px;
+    }
+
+    .ranking-number {
+        font-size: 16px;
+        min-width: 24px;
+    }
+
+    .ranking-img {
+        width: 35px;
+        height: 35px;
+    }
+
+    .ranking-name {
+        font-size: 11px;
+    }
+
+    .remove-btn {
+        width: 20px;
+        height: 20px;
+        font-size: 14px;
+    }
+
+    .sort-select {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+
+    .search-input {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .save-btn {
+        padding: 5px 10px;
+        font-size: 10px;
+    }
+
+    .preview-tooltip img {
+        width: 120px;
+        height: 150px;
+    }
+}
